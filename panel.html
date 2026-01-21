@@ -1,0 +1,80 @@
+
+<div id="rwm-panel" class="rwm-container">
+    <div class="rwm-notch"></div>
+    <div class="rwm-status-bar">
+        <div class="rwm-status-bar-left"><span class="rwm-status-time">9:41</span></div>
+        <div class="rwm-status-bar-right"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-three-quarters"></i></div>
+    </div>
+    <div class="rwm-views-container">
+      <!-- API Key 设置界面 -->
+      <div id="setup-view" class="rwm-view active">
+        <div class="setup-container">
+          <h2>真实世界地图扩展</h2>
+          <p>请首先选择地图服务提供商，然后输入您的API密钥。</p>
+          
+          <!-- Provider Selector -->
+          <div class="provider-selector">
+              <button class="provider-btn active" data-provider="google">
+                  <i class="fas fa-globe-americas"></i> Google Maps
+              </button>
+              <button class="provider-btn" data-provider="gaode">
+                  <i class="fas fa-map-marked-alt"></i> 高德地图
+              </button>
+          </div>
+
+          <!-- Key Input Groups -->
+          <div id="google-key-group">
+              <p class="help-text">
+                这是一个BYOK (Bring Your Own Key) 扩展，所有API费用均由您自己的谷歌云账号承担。
+                <a href="https://github.com/SillyTavern/SillyTavern-RWM-map/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+                  查看Google Maps设置教程。
+                </a>
+              </p>
+              <div class="input-group">
+                <input type="password" id="google-api-key-input" placeholder="粘贴您的 Google API 密钥">
+              </div>
+          </div>
+
+          <div id="gaode-key-group" style="display: none;">
+             <p class="help-text">
+                这是一个BYOK (Bring Your Own Key) 扩展，所有API费用均由您自己的高德开放平台账号承担。
+                <a href="https://lbs.amap.com/api/javascript-api/guide/abc/prepare" target="_blank" rel="noopener noreferrer">
+                  查看高德地图设置教程。
+                </a>
+              </p>
+              <div class="input-group vertical">
+                <input type="password" id="gaode-api-key-input" placeholder="粘贴您的高德 API Key">
+                <input type="password" id="gaode-secret-key-input" placeholder="粘贴您的高德安全密钥 (JScode)">
+              </div>
+          </div>
+          
+          <button id="save-api-key-btn">保存并加载地图</button>
+          <p id="error-message" class="error-text"></p>
+        </div>
+      </div>
+
+      <!-- 地图交互界面 (默认隐藏) -->
+      <div id="map-view" class="rwm-view">
+        <div class="map-controls">
+            <!-- Main Search Bar -->
+            <div id="map-search-container">
+                <input type="text" id="map-search-input" placeholder="搜索地点...">
+                <button id="map-search-btn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Nearby Search -->
+            <div id="nearby-search-container">
+                <input type="text" id="nearby-search-input" placeholder="在附近搜索 (如: 餐厅)">
+                <button id="nearby-search-btn"><i class="fas fa-compass"></i></button>
+            </div>
+        </div>
+
+        <!-- Search Results Panel -->
+        <div id="search-results-panel">
+            <!-- Results will be dynamically inserted here -->
+        </div>
+
+        <div id="mapContainer" style="width: 100%; height: 100%;"></div>
+      </div>
+    </div>
+</div>

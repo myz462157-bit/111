@@ -1,0 +1,150 @@
+
+/* --- Setup View Styles --- */
+#setup-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+}
+
+.setup-container {
+  max-width: 500px;
+  width: 100%;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  margin-top: 80px;               /* 新增向下偏移 */
+}
+
+.setup-container h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #1a73e8;
+}
+
+.setup-container p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+  color: #5f6368;
+  font-size: 15px;
+}
+
+.provider-selector {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.provider-btn {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid #dadce0;
+  background-color: #f8f9fa;
+  color: #3c4043;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.provider-btn:hover {
+  background-color: #f1f3f4;
+  border-color: #c6c6c6;
+}
+
+.provider-btn.active {
+  background-color: #e8f0fe;
+  color: #1967d2;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.provider-btn i {
+  font-size: 16px;
+}
+
+.setup-container .help-text {
+  font-size: 13px;
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e8eaed;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.setup-container .help-text a {
+  color: #1a73e8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.setup-container .help-text a:hover {
+  text-decoration: underline;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.input-group.vertical {
+    flex-direction: column;
+}
+
+#google-api-key-input,
+#gaode-api-key-input,
+#gaode-secret-key-input {
+  flex-grow: 1;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+#google-api-key-input:focus,
+#gaode-api-key-input:focus,
+#gaode-secret-key-input:focus {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+#save-api-key-btn {
+  width: 100%;
+  height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1a73e8;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 5px;
+}
+
+#save-api-key-btn:hover {
+  background-color: #185abc;
+}
+
+.error-text {
+  color: #d93025;
+  font-size: 14px;
+  min-height: 20px;
+  margin-top: 10px;
+}

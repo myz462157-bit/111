@@ -1,0 +1,266 @@
+
+
+/* --- Global --- */
+* {
+  box-sizing: border-box;
+}
+
+/* --- Toggle Button --- */
+#rwm-toggle-btn {
+    position: fixed;
+    top: 130px; /* Positioned below the default extensions button */
+    right: 10px;
+    z-index: 10000;
+    width: 40px;
+    height: 40px;
+    background: #1a73e8;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform .2s ease;
+}
+#rwm-toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+/* --- Panel Container --- */
+.rwm-container {
+    width: 95vw;
+    height: 90vh;
+    max-width: 375px;
+    max-height: 650px;
+    border: 10px solid #1c1c1e;
+    border-radius: 40px;
+    position: fixed;
+    top: 65%;                    /* 原 50% → 大幅下移 */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,.25);
+    font-family: 'Google Sans Text', 'Roboto', 'Arial', sans-serif;
+    background-color: #f0f2f5;
+}
+
+.rwm-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 20px;
+    background: #1c1c1e;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    z-index: 100;
+}
+
+.rwm-status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 20px 0;
+    font-size: 13px;
+    z-index: 50;
+    cursor: move; 
+    color: #333;
+}
+
+.rwm-status-bar-right {
+    display: flex;
+    gap: 8px;
+}
+
+.rwm-views-container {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.rwm-view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    background-color: #f0f2f5;
+    flex-direction: column;
+}
+
+.rwm-view.active {
+    display: flex;
+}
+
+/* --- Map View Styles --- */
+#map-view {
+  width: 100%;
+  height: 100%;
+  position: relative; 
+}
+
+#mapContainer {
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Map Controls --- */
+.map-controls {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#map-search-container,
+#nearby-search-container {
+    display: flex;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+#map-search-input,
+#nearby-search-input {
+    flex-grow: 1;
+    height: 40px;
+    border: none;
+    outline: none;
+    padding: 0 15px;
+    font-size: 15px;
+    background: transparent;
+    border-radius: 8px 0 0 8px;
+}
+
+#map-search-btn,
+#nearby-search-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: #1a73e8;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border-radius: 0 8px 8px 0;
+    transition: background-color 0.2s;
+}
+
+#map-search-btn:hover,
+#nearby-search-btn:hover {
+    background-color: #185abc;
+}
+
+/* --- Search Results Panel --- */
+#search-results-panel {
+    position: absolute;
+    top: 115px; 
+    left: 10px;
+    right: 10px;
+    z-index: 10;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+}
+
+.result-item {
+    padding: 12px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-item:hover {
+    background-color: #f8f9fa;
+}
+
+.result-item-name {
+    font-weight: 500;
+    color: #202124;
+}
+
+.result-item-address {
+    font-size: 12px;
+    color: #5f6368;
+    margin-top: 4px;
+}
+
+/* --- Info Window --- */
+.rwm-infowindow {
+    padding: 8px 10px;
+    color: #333;
+    font-family: 'Google Sans Text', 'Roboto', 'Arial', sans-serif;
+    min-width: 180px;
+}
+
+.rwm-infowindow h4 {
+    font-size: 14px;
+    margin: 0 0 10px 0;
+    font-weight: 500;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rwm-infowindow-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.rwm-infowindow-btn {
+    padding: 6px 12px;
+    font-size: 13px;
+    border: 1px solid #1a73e8;
+    background-color: #fff;
+    color: #1a73e8;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rwm-infowindow-btn:hover {
+    background-color: #1a73e8;
+    color: #fff;
+}
+
+/* AMap specific overrides */
+.amap-info-content {
+    padding: 0 !important;
+}
+
+.amap-info-close {
+    top: 12px !important;
+    right: 12px !important;
+}
+
+.amap-sug-result {
+    z-index: 10001 !important;
+}

@@ -1,0 +1,10 @@
+
+{
+    "display_name": "真实世界地图",
+    "author": "SillyTavern Community",
+    "version": "2.0.0",
+    "description": "一个基于Google Maps的SillyTavern扩展，允许在真实世界地理环境中进行角色扮演。已重构为独立的浮动面板UI。",
+    "js": "script.js",
+    "css": "style.css",
+    "html": "panel.html"
+}
